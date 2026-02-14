@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="heart-bg"></div>
+    <audio id="bg-music" src="music.mpeg" autoplay loop></audio>
+
+    <header class="hero">
+        <div class="content">
+            <h1 class="title">Happy Valentine's Day Partnerryy..😍</h1>
+            <h2 class="subtitle">To My Forever Valentine</h2>
+            <p class="message">Every moment with you is magic.</p>
+            <button id="exploreBtn" class="cta-btn">Open My Heart <i class="fas fa-heart"></i></button>
+        </div>
+    </header>
+
+    <main id="main-content" class="hidden">
+
+        <!-- Envelope Section -->
+        <section class="envelope-container" id="envelope-section">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="body"></div>
+                <div class="heart-seal" id="heart-seal"><i class="fas fa-heart"></i></div>
+                <div class="letter">
+                    <div class="letter-content" style="font-size: 1rem;">
+                        <p>Click to Read...</p>
+                    </div>
+                </div>
+            </div>
+            <p class="click-instruction">Click the heart to read my letter</p>
+        </section>
+
+        <!-- Full Page Letter Overlay (Initially Hidden) -->
+        <section class="full-letter hidden" id="full-letter">
+            <div class="paper">
+                <p>Dear Partner..!!</p>
+                <p>namba evulo dhan sanda potalum..last ah ennaku nee unaku nan dhan chellam.😝</p>
+                <p>unna enaku evulo pudikum nu words la express panna mudiyathu partner..🥹</p>
+                <p>namaku tharium evulo problem face pani erukom..athulam thandi namba epaium evulo love
+                    pandrom..chellam🥹</p>
+                <p>ena nadathalum..nan una epaiumey trust panuvan thangoo..unakaga epaiumey nan un kudavey erupan da
+                    purushaa..🥹🫂</p>
+                <button id="close-letter-btn" class="cta-btn small">Unlock Memories <i class="fas fa-key"></i></button>
+            </div>
+        </section>
+
+        <!-- Secret Section Lock -->
+        <section class="secret-lock" id="secret-lock">
+            <h3>Surprise! 🔒</h3>
+            <p>Enter our special PIN to unlock our beautiful memories.</p>
+
+            <div class="pin-display">
+                <input type="password" id="pin-input" placeholder="_ _ _ _" maxlength="4" readonly>
+            </div>
+
+            <div class="numpad">
+                <button class="num-btn" data-val="1">1</button>
+                <button class="num-btn" data-val="2">2</button>
+                <button class="num-btn" data-val="3">3</button>
+                <button class="num-btn" data-val="4">4</button>
+                <button class="num-btn" data-val="5">5</button>
+                <button class="num-btn" data-val="6">6</button>
+                <button class="num-btn" data-val="7">7</button>
+                <button class="num-btn" data-val="8">8</button>
+                <button class="num-btn" data-val="9">9</button>
+                <button class="num-btn action-btn" data-val="C">C</button>
+                <button class="num-btn" data-val="0">0</button>
+                <button class="num-btn action-btn" data-val="back"><i class="fas fa-backspace"></i></button>
+            </div>
+
+            <button id="pin-submit" class="cta-btn small unlock-btn">Unlock <i class="fas fa-unlock"></i></button>
+            <p id="pin-error" class="error-msg hidden"></p>
+        </section>
+
+        <!-- Gallery Section (Initially Hidden) -->
+        <section class="gallery hidden" id="gallery-section">
+            <h3 class="memories-title">Our Beautiful Memories</h3>
+            <div class="gallery-grid" id="gallery">
+                <!-- Photo 1 -->
+                <div class="photo-card" onclick="document.getElementById('upload-1').click()">
+                    <img id="img-1" src="pic1.jpeg" alt="Memory 1">
+                    <p class="photo-caption">Our beautiful college days..!!😉</p>
+                    <input type="file" id="upload-1" accept="image/*" onchange="previewImage(event, 'img-1')"
+                        style="display: none;">
+                    <div class="upload-btn-overlay"><i class="fas fa-camera"></i></div>
+                </div>
+                <!-- Photo 2 -->
+                <div class="photo-card" onclick="document.getElementById('upload-2').click()">
+                    <img id="img-2" src="pic2.jpeg" alt="Memory 2">
+                    <p class="photo-caption">Our First Kovil Date..!💚✨🖤</p>
+                    <input type="file" id="upload-2" accept="image/*" onchange="previewImage(event, 'img-2')"
+                        style="display: none;">
+                    <div class="upload-btn-overlay"><i class="fas fa-camera"></i></div>
+                </div>
+                <!-- Photo 3 -->
+                <div class="photo-card" onclick="document.getElementById('upload-3').click()">
+                    <img id="img-3" src="pic3.jpeg" alt="Memory 3">
+                    <p class="photo-caption">Our golden days..!!😝</p>
+                    <input type="file" id="upload-3" accept="image/*" onchange="previewImage(event, 'img-3')"
+                        style="display: none;">
+                    <div class="upload-btn-overlay"><i class="fas fa-camera"></i></div>
+                </div>
+            </div>
+            <button id="next-page-btn" class="cta-btn next-btn">Go to Next Page <i
+                    class="fas fa-arrow-right"></i></button>
+        </section>
+
+        <!-- Final Message Section (Initially Hidden) -->
+        <section class="final-page hidden" id="final-section">
+            <h1 class="giant-love">I Love You!</h1>
+            <p class="final-msg">You are my everything, today ,tomorrow and always da Purushaa..!!🫂😘 <br> <br> No
+                matter how far you are ..You always in my heart chellam..!!🥰💚</p>
+            <div class="video-container">
+                <!-- You can add a video here if you want -->
+                <i class="fas fa-heart beat-icon"></i>
+            </div>
+            <div class="final-words">
+                <p> Once again Happy Valentines Day Chellakutyyy 😘💕</p>
+                <p>Love You Partnerrryyyyyyyyy...!!!! 🥰</p>
+            </div>
+        </section>
+
+    </main>
+
+    <canvas id="fireworks"></canvas>
+    <script src="script.js"></script>
+</body>
+
+</html>
